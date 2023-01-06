@@ -21,7 +21,7 @@ We are using AWS Lightsail to deploy.
       - Add an alternate domain name, for example: dev.labs.<yourdomain>.com
       - Add a custom SSL certificate
 5. Upload your `GOOGLE_APPLICATION_CREDENTIALS` json file to the server:
-   `scp -i ~/.ssh/LightsailKey.pem ~/Downloads/bigquery_key.json admin@<static-ip>:~/
+   `scp -i ~/.ssh/LightsailKey.pem ~/Downloads/bigquery_key.json admin@<static-ip>:~/`
 6. Setup env variables as GitHub secrets, some can be repository secrets, others can be environment secrets, in this case `dev` environment. But you should define all this:
    - LIGHTSAIL_IP. `dev` environment secret, pointing to your <static-ip>
    - LIGHTSAIL_USER. `dev` environment secret
