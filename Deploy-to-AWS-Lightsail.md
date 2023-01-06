@@ -13,4 +13,10 @@ We are using AWS Lightsail to deploy.
    ssh -i ~/.ssh/LightsailKey.pem admin@<static-ip> # test your SSH key
    exit
    ```
-4. next
+4. Assign a domain name and HTTPS certificate either using Lightsail `Domains & DNS` tab, or, in our case, using AWS Route 53 console:
+  1. Create a new [Route 53 record](https://us-east-1.console.aws.amazon.com/route53/v2/hostedzones) for the origin pointing to you static IP, for example: dev-origin.labs.<yourdomain>.com
+  2. Create a new [AWS Cloudfront distribution](https://us-east-1.console.aws.amazon.com/cloudfront/v3/home):
+    - The origin domain will be the one you just created and supports **only HTTP**
+    - The default cache behaviour should redirect HTTP to HTTPS and allow all HTTP headers (GET, POST, HEAD, DELETE, etc)
+    - Add an alternate domain name, for example: dev.labs.<yourdomain>.com
+    - Add a custom SSL certificate
