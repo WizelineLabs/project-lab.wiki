@@ -59,9 +59,6 @@ We are using AWS Lightsail to deploy.
    echo y | sudo ufw enable
    sudo ufw status
 
-   echo "*** Step: *** Install pm2"
-   sudo npm i --global pm2
-
    echo "*** Step: *** Install database"
    sudo apt -y install postgresql-12
    sudo -u postgres psql -c "CREATE USER admin;"
@@ -69,4 +66,9 @@ We are using AWS Lightsail to deploy.
    sudo -u postgres psql -c "ALTER USER admin WITH SUPERUSER;"
    sudo -u postgres psql -c "CREATE DATABASE projectlab;"
    sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE projectlab TO admin;"
+
+   echo "*** Step: *** Install pm2"
+   sudo npm i --global pm2
+   # next line generated running "pm2 startup"
+   sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u admin --hp /home/admin
    ```
