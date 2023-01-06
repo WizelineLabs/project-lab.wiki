@@ -35,3 +35,38 @@ We are using AWS Lightsail to deploy.
    - AUTH0_CLIENT_SECRET
    - GOOGLE_APPLICATION_CREDENTIALS. Something like: /home/admin/bigquery_key.json
    - DB_URL. This one is a repository secret (available to all envs). It should have read access to your `prod` database, which we use to recreate the `dev` database on every merge.
+7. Now you can SSH into your server and do the initial setup:
+   ```bash
+echo "*** Step: *** prepare to add new deb sources for postgres and node"
+sudo apt update
+sudo apt -y install gnupg2
+
+echo "*** Step: *** Install postgresql client"
+wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+sudo apt update
+sudo apt -y install postgresql-client-12
+
+echo "*** Step: *** Install node"
+curl -fsSL https://deb.nodesource.com/setup_16.x | sudo bash -
+sudo apt -y install nodejs gcc g++ make
+
+echo "*** Step: *** Prepare ports"
+sudo apt install -y ufw
+sudo ufw allow 22
+sudo ufw allow 80
+sudo ufw allow 8080
+echo y | sudo ufw enable
+sudo ufw status
+
+echo "*** Step: *** Install pm2"
+sudo npm i --global pm2
+
+echo "*** Step: *** Install database"
+sudo apt -y install postgresql-12
+sudo -u postgres psql -c "CREATE USER admin;"
+sudo -u postgres psql -c "ALTER USER admin WITH ENCRYPTED PASSWORD 'password';"
+sudo -u postgres psql -c "ALTER USER admin WITH SUPERUSER;"
+sudo -u postgres psql -c "CREATE DATABASE projectlab;"
+sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE projectlab TO admin;"
+   ```
