@@ -16,9 +16,15 @@ We are using AWS Lightsail to deploy.
    ```
 6. Assign a domain name and HTTPS certificate either using Lightsail `Domains & DNS` tab, or, in our case, using AWS Route 53 console:
    1. Create a new [Route 53](https://us-east-1.console.aws.amazon.com/route53/v2/hostedzones) A record for the origin pointing to your static IP, for example: dev-origin.labs.<yourdomain>.com
-   2. Create a new [AWS Cloudfront distribution](https://us-east-1.console.aws.amazon.com/cloudfront/v3/home):
+   2. Create a new [AWS Cloudfront distribution](https://us-east-1.console.aws.amazon.com/cloudfront/v3/home) following auth0 [guidelines](https://auth0.com/docs/customize/custom-domains/self-managed-certificates/configure-aws-cloudfront-for-use-as-reverse-proxy):
       - The origin domain will be the one you just created and supports **only HTTP**
-      - The default cache behavior should redirect HTTP to HTTPS and allow all HTTP headers (GET, POST, HEAD, DELETE, etc)
+      - The default cache behavior should:
+        - redirect HTTP to HTTPS and allow all HTTP headers (GET, POST, HEAD, DELETE, etc)
+        - Cache and origin request settings -> Select `Use legacy cache settings`.
+        - Cache Based on Selected Request Headers -> Select Whitelist
+        - Whitelist Headers: `User-Agent`, `Authorization`, `Origin`, `Referer`, `Accept-Language`, and `Accept` headers.
+        - Forward Cookies -> Select `All`
+        - Query String Forwarding and Caching > Select `Forward all, cache based on all`
       - Add an alternate domain name, for example: dev.labs.<yourdomain>.com
       - Add a custom SSL certificate
    3. Create a new Route 53 record but now as an A **alias** record that points to your new Cloudfront distribution
