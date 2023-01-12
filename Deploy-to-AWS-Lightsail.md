@@ -97,7 +97,7 @@ We want to assign a domain name and HTTPS certificate either using Lightsail `Do
    sudo service nginx restart
 
    echo "*** Step: *** Install database"
-   sudo apt -y install postgresql-12
+   sudo apt -y install postgresql-14
    sudo -u postgres psql -c "CREATE USER admin;"
    sudo -u postgres psql -c "ALTER USER admin WITH ENCRYPTED PASSWORD 'password';"
    sudo -u postgres psql -c "ALTER USER admin WITH SUPERUSER;"
