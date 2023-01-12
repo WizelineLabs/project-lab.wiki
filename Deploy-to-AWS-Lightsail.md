@@ -63,7 +63,7 @@ We want to assign a domain name and HTTPS certificate either using Lightsail `Do
    wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
    sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
    sudo apt update
-   sudo apt -y install postgresql-client-12
+   sudo apt -y install postgresql-client-14
 
    echo "*** Step: *** Install node"
    curl -fsSL https://deb.nodesource.com/setup_16.x | sudo bash -
@@ -73,7 +73,7 @@ We want to assign a domain name and HTTPS certificate either using Lightsail `Do
    sudo apt install -y ufw
    sudo ufw allow 22
    sudo ufw allow 80
-   sudo ufw allow 8080
+   sudo ufw allow 443
    echo y | sudo ufw enable
    sudo ufw status
 
