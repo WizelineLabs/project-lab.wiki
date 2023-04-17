@@ -60,10 +60,9 @@ We want to assign a domain name and HTTPS certificate either using Lightsail `Do
    sudo apt -y install gnupg2
 
    echo "*** Step: *** Install postgresql client"
-   wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
-   sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
-   sudo apt update
-   sudo apt -y install postgresql-client-14
+   ls
+   wget https://dev.mysql.com/get/mysql-apt-config_0.8.22-1_all.deb
+   sudo dpkg -i mysql-apt-config_0.8.22-1_all.deb
 
    echo "*** Step: *** Install node"
    curl -fsSL https://deb.nodesource.com/setup_16.x | sudo bash -
